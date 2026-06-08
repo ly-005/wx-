@@ -1,0 +1,112 @@
+<view class="container">
+  <view class="header">
+    <view class="date-section">
+      <text class="date-day">{{currentDate.day}}</text>
+      <view class="date-info">
+        <text class="date-month">{{currentDate.month}}</text>
+        <text class="date-week">{{currentDate.week}}</text>
+      </view>
+    </view>
+    <view class="header-right">
+      <view class="stats">
+        <text class="stats-num">{{completedCount}}</text>
+        <text class="stats-text">已完成</text>
+        <text class="stats-divider">/</text>
+        <text class="stats-num">{{totalCount}}</text>
+        <text class="stats-text">总计</text>
+      </view>
+      <text class="history-btn" bindtap="goToHistory">历史记录 →</text>
+    </view>
+  </view>
+
+  <view class="reward-bar card">
+    <view class="stars-display">
+      <text class="stars-icon">⭐</text>
+      <text class="stars-count">{{stars}}</text>
+      <text class="stars-label">星星</text>
+    </view>
+    <view class="reward-action">
+      <text 
+        class="claim-btn {{canClaimReward ? 'active' : 'disabled'}}"
+        bindtap="claimReward"
+      >{{canClaimReward ? '领取奖励 +10⭐' : '今日已领取'}}</text>
+      <text class="shop-link" bindtap="goToShop">商店 →</text>
+    </view>
+  </view>
+
+  <view class="task-list" wx:if="{{tasks.length > 0}}">
+    <view 
+      class="task-item card" 
+      wx:for="{{tasks}}" 
+      wx:key="id"
+      bindtap="toggleTask"
+      data-id="{{item.id}}"
+    >
+      <view class="task-checkbox" :class="{checked: item.completed}">
+        <text wx:if="{{item.completed}}" class="check-icon">✓</text>
+      </view>
+      <view class="task-content">
+        <text class="task-title" :class="{completed: item.completed}">{{item.title}}</text>
+        <text class="task-desc" wx:if="{{item.description}}">{{item.description}}</text>
+        <view class="task-meta">
+          <text class="task-time">{{item.time}}</text>
+          <view class="task-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="task-actions">
+        <text class="action-btn edit-btn" bindtap="editTask" data-id="{{item.id}}">编辑</text>
+        <text class="action-btn delete-btn" bindtap="deleteTask" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📝</view>
+    <text class="empty-text">今天还没有任务</text>
+    <text class="empty-hint">点击下方按钮添加新任务</text>
+  </view>
+
+  <view class="add-btn-wrap">
+    <text class="add-btn" bindtap="showAddModal">+ 添加任务</text>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="hideModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <text class="modal-title">{{isEditing ? '编辑任务' : '添加任务'}}</text>
+      <input 
+        class="input" 
+        placeholder="任务标题" 
+        value="{{formData.title}}" 
+        bindinput="handleInput"
+        data-field="title"
+      />
+      <textarea 
+        class="textarea" 
+        placeholder="任务描述（可选）" 
+        value="{{formData.description}}" 
+        bindinput="handleInput"
+        data-field="description"
+      />
+      <input 
+        class="input" 
+        placeholder="时间（如：09:00）" 
+        value="{{formData.time}}" 
+        bindinput="handleInput"
+        data-field="time"
+      />
+      <input 
+        class="input" 
+        placeholder="标签（用逗号分隔）" 
+        value="{{formData.tags}}" 
+        bindinput="handleInput"
+        data-field="tags"
+      />
+      <view class="modal-actions">
+        <text class="modal-btn cancel-btn" bindtap="hideModal">取消</text>
+        <text class="modal-btn confirm-btn" bindtap="saveTask">保存</text>
+      </view>
+    </view>
+  </view>
+</view>

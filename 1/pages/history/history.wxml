@@ -1,0 +1,108 @@
+<view class="container">
+  <view class="stats-card card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{totalTasks}}</text>
+        <text class="stat-label">总任务</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value completed-value">{{completedTasks}}</text>
+        <text class="stat-label">已完成</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value rate-value">{{completionRate}}%</text>
+        <text class="stat-label">完成率</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-list" wx:if="{{groupedTasks.length > 0}}">
+    <view wx:for="{{groupedTasks}}" wx:key="date">
+      <view class="day-card card">
+        <view class="day-header">
+          <view class="day-date">
+            <text class="date-label">{{item.dateLabel}}</text>
+            <text class="date-full">{{item.date}}</text>
+          </view>
+          <view class="day-summary">
+            <text class="summary-text completed-text">{{item.completedCount}}已完成</text>
+            <text class="summary-divider">|</text>
+            <text class="summary-text uncompleted-text">{{item.uncompletedCount}}未完成</text>
+          </view>
+        </view>
+        
+        <view class="day-progress">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{item.completionRate}}%"></view>
+          </view>
+          <text class="progress-text">{{item.completionRate}}%</text>
+        </view>
+
+        <view class="tasks-section" wx:if="{{item.tasks.length > 0}}">
+          <view class="section-header">
+            <text class="section-title">全部任务</text>
+            <text class="task-count">{{item.tasks.length}}</text>
+          </view>
+          <view 
+            class="task-item" 
+            wx:for="{{item.tasks}}" 
+            wx:key="id"
+            wx:for-item="task"
+          >
+            <view class="task-checkbox {{task.completed ? 'checked' : ''}}">
+              <text wx:if="{{task.completed}}" class="check-icon">✓</text>
+            </view>
+            <view class="task-content">
+              <text class="task-title {{task.completed ? 'completed' : ''}}">{{task.title}}</text>
+              <view class="task-meta">
+                <text class="task-time" wx:if="{{task.time}}">{{task.time}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="tasks-section completed-section" wx:if="{{item.completedTasks.length > 0}}">
+          <view class="section-header">
+            <text class="section-title">✓ 已完成</text>
+            <text class="task-count completed-count">{{item.completedTasks.length}}</text>
+          </view>
+          <view 
+            class="task-item completed-task" 
+            wx:for="{{item.completedTasks}}" 
+            wx:key="id"
+          >
+            <view class="task-checkbox checked">
+              <text class="check-icon">✓</text>
+            </view>
+            <text class="task-title completed">{{item.title}}</text>
+          </view>
+        </view>
+
+        <view class="tasks-section uncompleted-section" wx:if="{{item.uncompletedTasks.length > 0}}">
+          <view class="section-header">
+            <text class="section-title">○ 未完成</text>
+            <text class="task-count uncompleted-count">{{item.uncompletedTasks.length}}</text>
+          </view>
+          <view 
+            class="task-item uncompleted-task" 
+            wx:for="{{item.uncompletedTasks}}" 
+            wx:key="id"
+          >
+            <view class="task-checkbox">
+              <text class="check-icon"></text>
+            </view>
+            <text class="task-title">{{item.title}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无打卡记录</text>
+    <text class="empty-hint">开始规划你的每日任务吧</text>
+  </view>
+</view>

@@ -1,0 +1,263 @@
+.stats-card {
+  margin-bottom: 30rpx;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+  display: block;
+}
+
+.completed-value {
+  color: #FF69B4;
+}
+
+.rate-value {
+  color: #4169E1;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #e0e0e0;
+}
+
+.history-list {
+  padding-bottom: 120rpx;
+}
+
+.day-card {
+  margin-bottom: 30rpx;
+  padding: 30rpx;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.day-date {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-label {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 600;
+}
+
+.date-full {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.day-summary {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.summary-text {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.completed-text {
+  color: #FF69B4;
+  background: #fff0f5;
+}
+
+.uncompleted-text {
+  color: #666;
+  background: #f5f5f5;
+}
+
+.summary-divider {
+  color: #ddd;
+  font-size: 20rpx;
+}
+
+.day-progress {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 12rpx;
+  background: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #FF69B4 0%, #4169E1 100%);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #4169E1;
+  min-width: 80rpx;
+  text-align: right;
+}
+
+.tasks-section {
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.section-title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #666;
+}
+
+.task-count {
+  font-size: 24rpx;
+  color: #999;
+  background: #f5f5f5;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.completed-count {
+  background: #fff0f5;
+  color: #FF69B4;
+}
+
+.uncompleted-count {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.completed-section .section-title {
+  color: #FF69B4;
+}
+
+.uncompleted-section .section-title {
+  color: #999;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.task-checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.task-checkbox.checked {
+  background: linear-gradient(135deg, #FF69B4 0%, #4169E1 100%);
+  border-color: #FF69B4;
+}
+
+.check-icon {
+  color: white;
+  font-size: 20rpx;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+}
+
+.task-title.completed {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.task-time {
+  font-size: 22rpx;
+  color: #666;
+  background: #f5f5f5;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.completed-task, .uncompleted-task {
+  padding: 12rpx 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #ccc;
+}

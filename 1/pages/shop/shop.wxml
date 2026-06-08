@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="stars-card card">
+    <view class="stars-icon">⭐</view>
+    <view class="stars-info">
+      <text class="stars-count">{{stars}}</text>
+      <text class="stars-label">我的星星</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">装饰商店</text>
+      <text class="section-subtitle">用星星兑换精美装饰</text>
+    </view>
+
+    <view class="decoration-list" wx:if="{{decorations.length > 0}}">
+      <view 
+        class="decoration-item card" 
+        wx:for="{{decorations}}" 
+        wx:key="id"
+      >
+        <view class="decoration-preview">
+          <text class="decoration-icon">{{item.icon}}</text>
+        </view>
+        <view class="decoration-info">
+          <text class="decoration-name">{{item.name}}</text>
+          <text class="decoration-desc">{{item.description}}</text>
+        </view>
+        <view class="decoration-action">
+          <text class="decoration-price">⭐ {{item.price}}</text>
+          <text 
+            class="buy-btn {{stars >= item.price ? '' : 'disabled'}}"
+            bindtap="buyDecoration"
+            data-id="{{item.id}}"
+          >{{stars >= item.price ? '兑换' : '不足'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-shop" wx:else>
+      <view class="empty-icon">🏪</view>
+      <text class="empty-text">商店装修中...</text>
+      <text class="empty-hint">敬请期待更多精美装饰</text>
+    </view>
+  </view>
+
+  <view class="tips-card card">
+    <text class="tips-title">如何获得星星？</text>
+    <view class="tip-item">
+      <text class="tip-icon">✓</text>
+      <text class="tip-text">每天完成任务后可领取10颗星星</text>
+    </view>
+    <view class="tip-item">
+      <text class="tip-icon">📅</text>
+      <text class="tip-text">坚持打卡，星星会越来越多哦</text>
+    </view>
+  </view>
+</view>

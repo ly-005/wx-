@@ -1,0 +1,174 @@
+.stars-card {
+  display: flex;
+  align-items: center;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.stars-icon {
+  font-size: 80rpx;
+  margin-right: 30rpx;
+}
+
+.stars-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stars-count {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: white;
+}
+
+.stars-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+.section {
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  padding: 20rpx 0;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.decoration-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.decoration-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.decoration-preview {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #FFB6C1 0%, #87CEEB 100%);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.decoration-icon {
+  font-size: 40rpx;
+}
+
+.decoration-info {
+  flex: 1;
+}
+
+.decoration-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  display: block;
+}
+
+.decoration-desc {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.decoration-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.decoration-price {
+  font-size: 24rpx;
+  color: #FFD700;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.buy-btn {
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #FF69B4 0%, #4169E1 100%);
+  color: white;
+}
+
+.buy-btn.disabled {
+  background: #ddd;
+}
+
+.empty-shop {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  background: white;
+  border-radius: 16rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+.tips-card {
+  padding: 30rpx;
+}
+
+.tips-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.tip-icon {
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  color: #FF69B4;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #666;
+}

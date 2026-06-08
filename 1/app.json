@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/history/history",
+    "pages/shop/shop"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "每日规划",
+    "navigationBarBackgroundColor": "#FF69B4",
+    "backgroundColor": "#f5f5f5"
+  }
+}
