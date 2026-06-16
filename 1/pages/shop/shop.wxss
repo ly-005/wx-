@@ -1,14 +1,102 @@
 .stars-card {
   display: flex;
   align-items: center;
-  padding: 40rpx;
+  padding: 50rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+  border-radius: 28rpx;
+  box-shadow: 0 12rpx 40rpx rgba(255, 215, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.new-user-bonus {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
   margin-bottom: 30rpx;
-  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  background: linear-gradient(135deg, #FF69B4 0%, #FFB6C1 50%, #FFC0CB 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 105, 180, 0.3);
+}
+
+.bonus-icon {
+  font-size: 60rpx;
+  margin-right: 20rpx;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10rpx);
+  }
+}
+
+.bonus-info {
+  flex: 1;
+}
+
+.bonus-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: white;
+  display: block;
+}
+
+.bonus-desc {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 6rpx;
+  display: block;
+}
+
+.bonus-btn {
+  background: white;
+  padding: 16rpx 32rpx;
+  border-radius: 24rpx;
+}
+
+.bonus-btn text {
+  color: #FF69B4;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.stars-card::before {
+  content: '⭐';
+  position: absolute;
+  top: -20rpx;
+  right: -20rpx;
+  font-size: 100rpx;
+  opacity: 0.2;
+  animation: floatStar 3s ease-in-out infinite;
+}
+
+@keyframes floatStar {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20rpx) rotate(10deg);
+  }
 }
 
 .stars-icon {
-  font-size: 80rpx;
-  margin-right: 30rpx;
+  font-size: 90rpx;
+  margin-right: 35rpx;
+  animation: starRotate 4s linear infinite;
+}
+
+@keyframes starRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .stars-info {
@@ -17,15 +105,16 @@
 }
 
 .stars-count {
-  font-size: 56rpx;
+  font-size: 64rpx;
   font-weight: 700;
   color: white;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
 }
 
 .stars-label {
-  font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.8);
-  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 10rpx;
 }
 
 .section {
@@ -59,22 +148,45 @@
 .decoration-item {
   display: flex;
   align-items: center;
-  padding: 24rpx;
+  padding: 28rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.decoration-item:active {
+  transform: scale(0.98);
 }
 
 .decoration-preview {
-  width: 80rpx;
-  height: 80rpx;
+  width: 90rpx;
+  height: 90rpx;
   background: linear-gradient(135deg, #FFB6C1 0%, #87CEEB 100%);
-  border-radius: 16rpx;
+  border-radius: 20rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 20rpx;
+  margin-right: 24rpx;
+  transition: all 0.3s ease;
+  box-shadow: 0 6rpx 20rpx rgba(255, 182, 193, 0.3);
+}
+
+.decoration-item:active .decoration-preview {
+  transform: scale(1.1);
 }
 
 .decoration-icon {
-  font-size: 40rpx;
+  font-size: 44rpx;
+  animation: iconBreathe 3s ease-in-out infinite;
+}
+
+@keyframes iconBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
 
 .decoration-info {
@@ -118,6 +230,18 @@
 
 .buy-btn.disabled {
   background: #ddd;
+}
+
+.owned-btn {
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  user-select: none;
 }
 
 .empty-shop {

@@ -84,39 +84,98 @@ App({
     }
     return false
   },
-  checkDailyReward: function () {
-    const today = new Date().toISOString().split('T')[0]
-    const todayTasks = this.getTodayTasks()
-    const completedTasks = todayTasks.filter(t => t.completed)
-    
-    if (completedTasks.length === 0) {
-      return { canReward: false, reason: '还没有完成任务哦' }
+  getCurrentOutfit: function () {
+    const outfit = wx.getStorageSync('currentOutfit')
+    if (outfit) {
+      return JSON.parse(outfit)
     }
-    
-    if (this.globalData.dailyRewardRecord[today]) {
-      return { canReward: false, reason: '今天已经领取过奖励了' }
-    }
-    
-    return { canReward: true, completedCount: completedTasks.length }
+    return { id: 0, icon: '✨', name: '默认主题' }
   },
-  claimDailyReward: function () {
-    const check = this.checkDailyReward()
-    if (!check.canReward) {
-      return { success: false, reason: check.reason }
+  setCurrentOutfit: function (outfit) {
+    wx.setStorageSync('currentOutfit', JSON.stringify(outfit))
+  },
+  getUserCollections: function () {
+    const collections = wx.getStorageSync('userCollections')
+    if (collections) {
+      return JSON.parse(collections)
+    }
+    return []
+  },
+  addToCollection: function (item) {
+    const collections = this.getUserCollections()
+    if (!collections.find(c => c.id === item.id)) {
+      collections.push(item)
+      wx.setStorageSync('userCollections', JSON.stringify(collections))
+    }
+  },
+  isInCollection: function (itemId) {
+    const collections = this.getUserCollections()
+    return collections.some(c => c.id === itemId)
+  },
+  getNewUserBonusStatus: function () {
+    const status = wx.getStorageSync('newUserBonusClaimed')
+    return status === 'true'
+  },
+  setNewUserBonusClaimed: function () {
+    wx.setStorageSync('newUserBonusClaimed', 'true')
+  },
+  getTimeSlot: function (timeStr) {
+    if (!timeStr) return 'morning'
+    const hour = parseInt(timeStr.split(':')[0])
+    if (hour >= 0 && hour < 8) return 'morning'
+    if (hour >= 8 && hour < 16) return 'afternoon'
+    return 'evening'
+  },
+  
+  getTimeSlotName: function (slot) {
+    const names = {
+      morning: '早晨 (0-8点)',
+      afternoon: '正午 (8-16点)',
+      evening: '晚上 (16-24点)'
+    }
+    return names[slot] || '早晨'
+  },
+  
+  getTaskReward: function (task) {
+    return task.completedStars || 5
+  },
+  
+  checkTimeSlotReward: function (slot) {
+    const today = new Date().toISOString().split('T')[0]
+    if (!this.globalData.dailyRewardRecord[today]) {
+      this.globalData.dailyRewardRecord[today] = {}
+    }
+    return !this.globalData.dailyRewardRecord[today][slot]
+  },
+  
+  claimTimeSlotReward: function (slot) {
+    const today = new Date().toISOString().split('T')[0]
+    if (!this.globalData.dailyRewardRecord[today]) {
+      this.globalData.dailyRewardRecord[today] = {}
     }
     
-    const today = new Date().toISOString().split('T')[0]
-    const reward = 10
+    if (this.globalData.dailyRewardRecord[today][slot]) {
+      return { success: false, reason: '该时间段奖励已领取' }
+    }
     
-    this.globalData.dailyRewardRecord[today] = {
+    this.globalData.dailyRewardRecord[today][slot] = {
       claimed: true,
-      reward: reward,
       time: new Date().toISOString()
     }
     
+    const reward = 5
     this.addStars(reward)
     
-    return { success: true, reward: reward, totalStars: this.globalData.stars }
+    return { success: true, reward: reward, totalStars: this.globalData.stars, slot: slot }
+  },
+  checkDailyReward: function () {
+    return { canReward: false, reason: '完成任务即可获得星星奖励' }
+  },
+  claimDailyReward: function () {
+    return { success: false, reason: '完成任务即可获得星星奖励' }
+  },
+  getAllTasks: function () {
+    return this.globalData.tasks
   },
   getTodayTasks: function () {
     const today = new Date().toISOString().split('T')[0]
@@ -150,7 +209,23 @@ App({
   toggleTask: function (id) {
     const task = this.getTaskById(id)
     if (task) {
-      return this.updateTask(id, { completed: !task.completed })
+      const newCompleted = !task.completed
+      const updatedTask = this.updateTask(id, { completed: newCompleted })
+      
+      if (newCompleted && !task.completedStars) {
+        const reward = this.getTaskReward(task)
+        this.addStars(reward)
+        updatedTask.completedStars = reward
+        this.saveTasks([...this.globalData.tasks])
+        return { task: updatedTask, reward: reward, totalStars: this.globalData.stars }
+      } else if (!newCompleted && task.completedStars) {
+        this.spendStars(task.completedStars)
+        updatedTask.completedStars = 0
+        this.saveTasks([...this.globalData.tasks])
+        return { task: updatedTask, reward: -task.completedStars, totalStars: this.globalData.stars }
+      }
+      
+      return { task: updatedTask, reward: 0, totalStars: this.globalData.stars }
     }
     return null
   }

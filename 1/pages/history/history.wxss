@@ -1,5 +1,7 @@
 .stats-card {
   margin-bottom: 30rpx;
+  background: linear-gradient(135deg, #FFE4EC 0%, #E0F0FF 100%);
+  border: 2rpx solid rgba(255, 105, 180, 0.2);
 }
 
 .stats-row {
@@ -10,34 +12,42 @@
 
 .stat-item {
   text-align: center;
+  padding: 20rpx;
 }
 
 .stat-value {
-  font-size: 48rpx;
+  font-size: 56rpx;
   font-weight: 700;
   color: #333;
   display: block;
+  transition: all 0.3s ease;
+}
+
+.stat-item:active .stat-value {
+  transform: scale(1.1);
 }
 
 .completed-value {
   color: #FF69B4;
+  text-shadow: 0 2rpx 8rpx rgba(255, 105, 180, 0.3);
 }
 
 .rate-value {
   color: #4169E1;
+  text-shadow: 0 2rpx 8rpx rgba(65, 105, 225, 0.3);
 }
 
 .stat-label {
-  font-size: 24rpx;
-  color: #999;
-  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #888;
+  margin-top: 12rpx;
   display: block;
 }
 
 .stat-divider {
   width: 2rpx;
-  height: 60rpx;
-  background: #e0e0e0;
+  height: 70rpx;
+  background: linear-gradient(180deg, transparent, #ddd, transparent);
 }
 
 .history-list {

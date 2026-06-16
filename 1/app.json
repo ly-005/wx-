@@ -2,7 +2,8 @@
   "pages": [
     "pages/index/index",
     "pages/history/history",
-    "pages/shop/shop"
+    "pages/shop/shop",
+    "pages/profile/profile"
   ],
   "window": {
     "backgroundTextStyle": "dark",
@@ -10,5 +11,37 @@
     "navigationBarTitleText": "每日规划",
     "navigationBarBackgroundColor": "#FF69B4",
     "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF69B4",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "任务",
+        "iconPath": "images/task.png",
+        "selectedIconPath": "images/task-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "历史",
+        "iconPath": "images/history.png",
+        "selectedIconPath": "images/history-active.png"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "商店",
+        "iconPath": "images/shop.png",
+        "selectedIconPath": "images/shop-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
   }
 }

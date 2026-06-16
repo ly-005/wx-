@@ -15,7 +15,6 @@
         <text class="stats-num">{{totalCount}}</text>
         <text class="stats-text">总计</text>
       </view>
-      <text class="history-btn" bindtap="goToHistory">历史记录 →</text>
     </view>
   </view>
 
@@ -26,43 +25,121 @@
       <text class="stars-label">星星</text>
     </view>
     <view class="reward-action">
-      <text 
-        class="claim-btn {{canClaimReward ? 'active' : 'disabled'}}"
-        bindtap="claimReward"
-      >{{canClaimReward ? '领取奖励 +10⭐' : '今日已领取'}}</text>
-      <text class="shop-link" bindtap="goToShop">商店 →</text>
+      <text class="reward-hint">完成时间段任务得5⭐</text>
     </view>
   </view>
 
-  <view class="task-list" wx:if="{{tasks.length > 0}}">
-    <view 
-      class="task-item card" 
-      wx:for="{{tasks}}" 
-      wx:key="id"
-      bindtap="toggleTask"
-      data-id="{{item.id}}"
-    >
-      <view class="task-checkbox" :class="{checked: item.completed}">
-        <text wx:if="{{item.completed}}" class="check-icon">✓</text>
-      </view>
-      <view class="task-content">
-        <text class="task-title" :class="{completed: item.completed}">{{item.title}}</text>
-        <text class="task-desc" wx:if="{{item.description}}">{{item.description}}</text>
-        <view class="task-meta">
-          <text class="task-time">{{item.time}}</text>
-          <view class="task-tags" wx:if="{{item.tags && item.tags.length > 0}}">
-            <text class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
-          </view>
+  <view class="time-slots">
+    <view class="slot-section" wx:if="{{groupedTasks.morning && groupedTasks.morning.length > 0}}">
+      <view class="slot-header">
+        <text class="slot-icon">🌅</text>
+        <text class="slot-title">早晨 (0-8点)</text>
+        <view class="slot-reward" bindtap="claimSlotReward" data-slot="morning">
+          <text wx:if="{{slotRewards.morning}}" class="reward-badge claimed">已领取</text>
+          <text wx:else class="reward-badge">+5⭐</text>
         </view>
       </view>
-      <view class="task-actions">
-        <text class="action-btn edit-btn" bindtap="editTask" data-id="{{item.id}}">编辑</text>
-        <text class="action-btn delete-btn" bindtap="deleteTask" data-id="{{item.id}}">删除</text>
+      <view 
+        class="task-item card" 
+        wx:for="{{groupedTasks.morning}}" 
+        wx:key="id"
+        bindtap="toggleTask"
+        data-id="{{item.id}}"
+      >
+        <view class="task-checkbox {{item.completed ? 'checked' : ''}}">
+          <text wx:if="{{item.completed}}" class="check-icon">✓</text>
+        </view>
+        <view class="task-content">
+          <text class="task-title {{item.completed ? 'completed' : ''}}">{{item.title}}</text>
+          <text class="task-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          <view class="task-meta">
+            <text class="task-time">{{item.time}}</text>
+            <view class="task-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="task-actions">
+          <text class="action-btn edit-btn" bindtap="editTask" data-id="{{item.id}}">编辑</text>
+          <text class="action-btn delete-btn" bindtap="deleteTask" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="slot-section" wx:if="{{groupedTasks.afternoon && groupedTasks.afternoon.length > 0}}">
+      <view class="slot-header">
+        <text class="slot-icon">☀️</text>
+        <text class="slot-title">正午 (8-16点)</text>
+        <view class="slot-reward" bindtap="claimSlotReward" data-slot="afternoon">
+          <text wx:if="{{slotRewards.afternoon}}" class="reward-badge claimed">已领取</text>
+          <text wx:else class="reward-badge">+5⭐</text>
+        </view>
+      </view>
+      <view 
+        class="task-item card" 
+        wx:for="{{groupedTasks.afternoon}}" 
+        wx:key="id"
+        bindtap="toggleTask"
+        data-id="{{item.id}}"
+      >
+        <view class="task-checkbox {{item.completed ? 'checked' : ''}}">
+          <text wx:if="{{item.completed}}" class="check-icon">✓</text>
+        </view>
+        <view class="task-content">
+          <text class="task-title {{item.completed ? 'completed' : ''}}">{{item.title}}</text>
+          <text class="task-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          <view class="task-meta">
+            <text class="task-time">{{item.time}}</text>
+            <view class="task-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="task-actions">
+          <text class="action-btn edit-btn" bindtap="editTask" data-id="{{item.id}}">编辑</text>
+          <text class="action-btn delete-btn" bindtap="deleteTask" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="slot-section" wx:if="{{groupedTasks.evening && groupedTasks.evening.length > 0}}">
+      <view class="slot-header">
+        <text class="slot-icon">🌙</text>
+        <text class="slot-title">晚上 (16-24点)</text>
+        <view class="slot-reward" bindtap="claimSlotReward" data-slot="evening">
+          <text wx:if="{{slotRewards.evening}}" class="reward-badge claimed">已领取</text>
+          <text wx:else class="reward-badge">+5⭐</text>
+        </view>
+      </view>
+      <view 
+        class="task-item card" 
+        wx:for="{{groupedTasks.evening}}" 
+        wx:key="id"
+        bindtap="toggleTask"
+        data-id="{{item.id}}"
+      >
+        <view class="task-checkbox {{item.completed ? 'checked' : ''}}">
+          <text wx:if="{{item.completed}}" class="check-icon">✓</text>
+        </view>
+        <view class="task-content">
+          <text class="task-title {{item.completed ? 'completed' : ''}}">{{item.title}}</text>
+          <text class="task-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          <view class="task-meta">
+            <text class="task-time">{{item.time}}</text>
+            <view class="task-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="task-actions">
+          <text class="action-btn edit-btn" bindtap="editTask" data-id="{{item.id}}">编辑</text>
+          <text class="action-btn delete-btn" bindtap="deleteTask" data-id="{{item.id}}">删除</text>
+        </view>
       </view>
     </view>
   </view>
 
-  <view class="empty-state" wx:else>
+  <view class="empty-state" wx:if="{{totalCount === 0}}">
     <view class="empty-icon">📝</view>
     <text class="empty-text">今天还没有任务</text>
     <text class="empty-hint">点击下方按钮添加新任务</text>
@@ -89,13 +166,13 @@
         bindinput="handleInput"
         data-field="description"
       />
-      <input 
-        class="input" 
-        placeholder="时间（如：09:00）" 
-        value="{{formData.time}}" 
-        bindinput="handleInput"
-        data-field="time"
-      />
+      <picker mode="time" value="{{formData.time}}" bindchange="handleTimeChange">
+        <view class="input time-picker">
+          <text wx:if="{{formData.time}}">{{formData.time}}</text>
+          <text wx:else class="placeholder">选择时间</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
       <input 
         class="input" 
         placeholder="标签（用逗号分隔）" 

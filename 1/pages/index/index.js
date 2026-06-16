@@ -3,6 +3,16 @@ const app = getApp()
 Page({
   data: {
     tasks: [],
+    groupedTasks: {
+      morning: [],
+      afternoon: [],
+      evening: []
+    },
+    slotRewards: {
+      morning: false,
+      afternoon: false,
+      evening: false
+    },
     showModal: false,
     isEditing: false,
     editingId: null,
@@ -17,19 +27,20 @@ Page({
       month: '',
       week: ''
     },
-    stars: 0,
-    canClaimReward: false
+    stars: 0
   },
 
   onLoad: function () {
     this.loadTasks()
     this.setCurrentDate()
     this.loadStars()
+    this.loadSlotRewards()
   },
 
   onShow: function () {
     this.loadTasks()
     this.loadStars()
+    this.loadSlotRewards()
   },
 
   setCurrentDate: function () {
@@ -47,15 +58,41 @@ Page({
   loadTasks: function () {
     const tasks = app.getTodayTasks()
     this.setData({ tasks })
+    this.groupTasksByTimeSlot(tasks)
+  },
+
+  groupTasksByTimeSlot: function (tasks) {
+    const grouped = {
+      morning: [],
+      afternoon: [],
+      evening: []
+    }
+    
+    tasks.forEach(task => {
+      const slot = app.getTimeSlot(task.time)
+      grouped[slot].push(task)
+    })
+    
+    this.setData({ groupedTasks: grouped })
   },
 
   loadStars: function () {
     const stars = app.getStars()
-    const check = app.checkDailyReward()
-    this.setData({
-      stars,
-      canClaimReward: check.canReward
-    })
+    this.setData({ stars })
+  },
+
+  loadSlotRewards: function () {
+    const today = new Date().toISOString().split('T')[0]
+    const dailyRewardRecord = wx.getStorageSync('dailyRewardRecord')
+    const record = dailyRewardRecord ? JSON.parse(dailyRewardRecord) : {}
+    
+    const rewards = {
+      morning: record[today] && record[today].morning,
+      afternoon: record[today] && record[today].afternoon,
+      evening: record[today] && record[today].evening
+    }
+    
+    this.setData({ slotRewards: rewards })
   },
 
   get completedCount() {
@@ -66,18 +103,40 @@ Page({
     return this.data.tasks.length
   },
 
-  claimReward: function () {
-    const result = app.claimDailyReward()
+  claimSlotReward: function (e) {
+    const slot = e.currentTarget.dataset.slot
+    const slotTasks = this.data.groupedTasks[slot]
+    
+    if (!slotTasks || slotTasks.length === 0) {
+      wx.showToast({
+        title: '该时间段没有任务',
+        icon: 'none'
+      })
+      return
+    }
+    
+    const allCompleted = slotTasks.every(task => task.completed)
+    
+    if (!allCompleted) {
+      wx.showToast({
+        title: '请先完成该时间段所有任务',
+        icon: 'none'
+      })
+      return
+    }
+    
+    const result = app.claimTimeSlotReward(slot)
     
     if (result.success) {
+      const slotName = app.getTimeSlotName(slot)
       this.setData({
         stars: result.totalStars,
-        canClaimReward: false
+        [`slotRewards.${slot}`]: true
       })
       
       wx.showModal({
-        title: '恭喜获得奖励！',
-        content: `获得 ${result.reward} 颗星星\n当前共有 ${result.totalStars} 颗星星`,
+        title: '🎉 恭喜获得奖励！',
+        content: `${slotName}\n获得 ${result.reward} 颗星星\n当前共有 ${result.totalStars} 颗星星`,
         showCancel: false,
         confirmText: '太棒了'
       })
@@ -127,6 +186,12 @@ Page({
 
   stopPropagation: function () {},
 
+  handleTimeChange: function (e) {
+    this.setData({
+      'formData.time': e.detail.value
+    })
+  },
+
   handleInput: function (e) {
     const field = e.currentTarget.dataset.field
     const value = e.detail.value
@@ -173,8 +238,17 @@ Page({
 
   toggleTask: function (e) {
     const id = e.currentTarget.dataset.id
-    app.toggleTask(id)
+    const result = app.toggleTask(id)
+    if (result && result.reward > 0) {
+      wx.showToast({
+        title: `获得 ${result.reward} 颗星星！`,
+        icon: 'success',
+        duration: 1500
+      })
+    }
     this.loadTasks()
+    this.loadStars()
+    this.loadSlotRewards()
   },
 
   deleteTask: function (e) {
@@ -195,15 +269,4 @@ Page({
     })
   },
 
-  goToHistory: function () {
-    wx.navigateTo({
-      url: '/pages/history/history'
-    })
-  },
-
-  goToShop: function () {
-    wx.navigateTo({
-      url: '/pages/shop/shop'
-    })
-  }
 })
