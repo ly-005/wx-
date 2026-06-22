@@ -129,24 +129,6 @@
           <switch class="setting-switch" color="#FF69B4" />
         </view>
       </view>
-      <view class="setting-item" bindtap="testSakuraTheme">
-        <view class="setting-icon-wrap">
-          <text class="setting-icon">🌸</text>
-        </view>
-        <text class="setting-text">测试樱花主题</text>
-        <view class="setting-right">
-          <text class="setting-arrow">›</text>
-        </view>
-      </view>
-      <view class="setting-item" bindtap="testDefaultTheme">
-        <view class="setting-icon-wrap">
-          <text class="setting-icon">✨</text>
-        </view>
-        <text class="setting-text">测试默认主题</text>
-        <view class="setting-right">
-          <text class="setting-arrow">›</text>
-        </view>
-      </view>
       <view class="setting-item">
         <view class="setting-icon-wrap">
           <text class="setting-icon">📊</text>

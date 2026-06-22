@@ -17,9 +17,11 @@ Page({
       { id: 5, icon: '💎', name: '月度冠军', desc: '一个月内完成所有任务', unlocked: false },
       { id: 6, icon: '👑', name: '任务大师', desc: '完成100个任务', unlocked: false }
     ],
+    unlockedCount: 3,
     collections: [],
     showAchievementModal: false,
-    selectedAchievement: null
+    selectedAchievement: null,
+    isSakuraTheme: false
   },
 
   onLoad: function () {
@@ -31,24 +33,18 @@ Page({
   },
 
   loadUserData: function () {
-    const stars = app.getStars()
-    const tasks = app.getAllTasks()
+    const stars = app.getStars() || 0
+    const tasks = app.getAllTasks() || []
     const completedTasks = tasks.filter(t => t.completed).length
     
     const perfectDays = this.calculatePerfectDays(tasks)
     const streakDays = this.calculateStreakDays(tasks)
     const userLevel = this.calculateLevel(stars, completedTasks)
     
-    const currentOutfit = app.getCurrentOutfit()
-    const collections = app.getUserCollections()
-    
-    console.log('=== Profile Load ===')
-    console.log('Current Outfit:', currentOutfit)
-    console.log('Outfit ID:', currentOutfit ? currentOutfit.id : 'null')
+    const currentOutfit = app.getCurrentOutfit() || { id: 0, icon: '✨', name: '默认主题' }
+    const collections = app.getUserCollections() || []
     
     const isSakuraTheme = currentOutfit && currentOutfit.id === 'theme1'
-    
-    console.log('Is Sakura Theme:', isSakuraTheme)
     
     const achievements = [
       { id: 1, icon: '🌟', name: '初来乍到', desc: '完成第一个任务', unlocked: true },
@@ -72,45 +68,6 @@ Page({
       isSakuraTheme: isSakuraTheme,
       achievements: achievements,
       unlockedCount: unlockedCount
-    }, () => {
-      console.log('Data set complete. isSakuraTheme:', this.data.isSakuraTheme)
-    })
-    
-    if (isSakuraTheme) {
-      wx.setNavigationBarColor({
-        frontColor: '#ffffff',
-        backgroundColor: '#FFB6C1'
-      })
-    } else {
-      wx.setNavigationBarColor({
-        frontColor: '#ffffff',
-        backgroundColor: '#FF69B4'
-      })
-    }
-    
-    this.checkNewUserBonus()
-  },
-  
-  checkNewUserBonus: function () {
-    const hasClaimedBonus = app.getNewUserBonusStatus()
-    if (!hasClaimedBonus) {
-      wx.showModal({
-        title: '🎁 新用户福利',
-        content: '恭喜你成为新用户！可免费领取价值50星星的装扮一件！',
-        confirmText: '去领取',
-        cancelText: '稍后',
-        success: (res) => {
-          if (res.confirm) {
-            this.goToShop()
-          }
-        }
-      })
-    }
-  },
-  
-  goToShop: function () {
-    wx.switchTab({
-      url: '/pages/shop/shop'
     })
   },
   
@@ -191,23 +148,9 @@ Page({
 
   stopPropagation: function () {},
   
-  testSakuraTheme: function () {
-    const sakuraOutfit = { id: 'theme1', icon: '🌸', name: '樱花主题' }
-    app.setCurrentOutfit(sakuraOutfit)
-    wx.showToast({
-      title: '已切换为樱花主题',
-      icon: 'success'
+  goToShop: function () {
+    wx.switchTab({
+      url: '/pages/shop/shop'
     })
-    this.loadUserData()
-  },
-  
-  testDefaultTheme: function () {
-    const defaultOutfit = { id: 0, icon: '✨', name: '默认主题' }
-    app.setCurrentOutfit(defaultOutfit)
-    wx.showToast({
-      title: '已切换为默认主题',
-      icon: 'success'
-    })
-    this.loadUserData()
   }
 })

@@ -19,12 +19,9 @@ Page({
 
   loadData: function () {
     const hasClaimedBonus = app.getNewUserBonusStatus()
-    const collections = app.getUserCollections()
-    const currentOutfit = app.getCurrentOutfit()
+    const collections = app.getUserCollections() || []
+    const currentOutfit = app.getCurrentOutfit() || { id: 0, icon: '✨', name: '默认主题' }
     const decorations = this.getDecorations()
-    
-    console.log('loadData - collections:', collections)
-    console.log('loadData - currentOutfit:', currentOutfit)
     
     const decoratedItems = decorations.map(item => ({
       ...item,
@@ -32,16 +29,12 @@ Page({
       isUsing: currentOutfit && currentOutfit.id === item.id
     }))
     
-    console.log('loadData - decoratedItems:', decoratedItems)
-    
     this.setData({
-      stars: app.getStars(),
+      stars: app.getStars() || 0,
       decorations: decoratedItems,
       showNewUserBonus: !hasClaimedBonus,
       currentOutfit: currentOutfit,
       collections: collections
-    }, () => {
-      console.log('Data updated successfully')
     })
   },
 
@@ -98,18 +91,6 @@ Page({
     ]
   },
 
-  isOwned: function (itemId) {
-    return this.data.collections.some(c => c.id === itemId)
-  },
-
-  isUsing: function (itemId) {
-    return this.data.currentOutfit && this.data.currentOutfit.id === itemId
-  },
-
-  canBuy: function (price) {
-    return this.data.stars >= price
-  },
-
   buyDecoration: function (e) {
     const id = e.currentTarget.dataset.id
     const decoration = this.data.decorations.find(d => d.id === id)
@@ -154,14 +135,9 @@ Page({
   },
 
   useDecoration: function (e) {
-    console.log('=== useDecoration START ===')
-    console.log('Event object:', e)
-    
     const id = e.currentTarget ? e.currentTarget.dataset.id : e.target.dataset.id
-    console.log('Decoration ID from dataset:', id)
     
     if (!id) {
-      console.log('ERROR: decoration id is undefined')
       wx.showToast({
         title: '获取装扮ID失败',
         icon: 'none'
@@ -170,10 +146,8 @@ Page({
     }
     
     const decoration = this.data.decorations.find(d => d.id === id)
-    console.log('Found decoration:', decoration)
     
     if (!decoration) {
-      console.log('ERROR: decoration not found in data')
       wx.showToast({
         title: '装扮不存在',
         icon: 'none'
@@ -182,7 +156,6 @@ Page({
     }
     
     if (this.data.currentOutfit && this.data.currentOutfit.id === id) {
-      console.log('INFO: outfit is already in use')
       wx.showToast({
         title: '已在使用中',
         icon: 'none'
@@ -190,29 +163,18 @@ Page({
       return
     }
 
-    console.log('Preparing to save outfit:', decoration)
-    
-    const outfitToSave = {
+    app.setCurrentOutfit({
       id: decoration.id,
       name: decoration.name,
       icon: decoration.icon
-    }
+    })
     
-    app.setCurrentOutfit(outfitToSave)
-    console.log('Outfit saved successfully')
-    
-    // 验证保存是否成功
-    const savedOutfit = app.getCurrentOutfit()
-    console.log('Verified saved outfit:', savedOutfit)
-    
-    console.log('Reloading page data...')
     this.loadData()
     
     wx.showToast({
       title: `已切换为${decoration.name}`,
       icon: 'success'
     })
-    console.log('=== useDecoration END ===')
   },
 
   claimNewUserBonus: function () {
